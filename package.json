@@ -1,0 +1,21 @@
+{
+  "name": "adport-global",
+  "version": "1.0.0",
+  "description": "AdPort Global self-serve advertising platform with Stripe Checkout and Admin Review Dashboard",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.1",
+    "pg": "^8.23.1",
+    "stripe": "^17.5.0"
+  }
+}

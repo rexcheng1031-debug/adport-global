@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AdPort Global — Self-Serve Advertising Platform</title>
+  <meta name="description" content="AdPort Global transparent self-serve advertising platform featuring Top Leaderboard, Sidebar Square, and Footer Banner slots with live preview, USD pricing, and Stripe Checkout." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f5132'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='700' font-size='14' fill='white'%3EAP%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">AP</span>
+        <span>AdPort Global</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#showcase" data-i18n="nav.showcase">Ad Slots</a>
+        <a href="#booking" data-i18n="nav.booking">Book an Ad</a>
+        <a href="#orders" data-i18n="nav.orders">Order Status</a>
+        <a href="#schema" data-i18n="nav.schema">Database Schema</a>
+        <a href="./admin.html" data-i18n="nav.admin">Admin</a>
+      </nav>
+      <div class="header-actions">
+        <button id="langToggleBtn" type="button" class="lang-toggle" aria-label="Switch language between English and Traditional Chinese">
+          <span class="lang-en lang-active">EN</span>
+          <span>/</span>
+          <span class="lang-zh">繁中</span>
+        </button>
+        <a href="#booking" class="btn btn-primary btn-sm" data-i18n="nav.cta">Post an Ad</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">AdPort Global · Self-Serve Advertising</p>
+          <h1 data-i18n-html="hero.title">Transparent Self-Serve Ads,<br />Book Your Slot in 3 Steps</h1>
+          <p class="hero-desc" data-i18n="hero.desc">
+            Choose the ad placement that fits your campaign, upload your creative, set your duration, and pay securely in USD via Stripe Checkout.
+          </p>
+        </div>
+        <div class="hero-steps" aria-label="How it works">
+          <div class="hero-step-item">
+            <span class="hero-step-num">01</span>
+            <span data-i18n="hero.step1">Browse 3 curated ad placements and daily USD rates</span>
+          </div>
+          <div class="hero-step-item">
+            <span class="hero-step-num">02</span>
+            <span data-i18n="hero.step2">Upload creative, enter target URL, and auto-calculate total</span>
+          </div>
+          <div class="hero-step-item">
+            <span class="hero-step-num">03</span>
+            <span data-i18n="hero.step3">Pay via Stripe Checkout and go live after admin review</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Ad Slots Showcase -->
+    <section id="showcase" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="showcase.title">Homepage Ad Placements</h2>
+            <p data-i18n="showcase.subtitle">Preview 3 distinct ad sizes and daily rates in real page proportions. Click any slot to pre-fill the booking form.</p>
+          </div>
+        </div>
+
+        <div class="showcase-frame">
+          <!-- Slot 1: Top Leaderboard -->
+          <article class="slot-card" data-slot-id="hero-leaderboard">
+            <div class="slot-meta-bar">
+              <div class="slot-title-group">
+                <span class="slot-badge" data-i18n="slot1.badge">Slot 01</span>
+                <span class="slot-name" data-i18n="slot1.name">Top Leaderboard</span>
+                <span class="slot-badge">728 × 90 px</span>
+              </div>
+              <div class="slot-price-group">
+                <span class="slot-price" data-i18n="slot1.price">US$ 15 / day</span>
+                <button type="button" class="btn btn-secondary btn-sm" data-select-slot="hero-leaderboard" data-i18n="showcase.selectBtn">Select Slot</button>
+              </div>
+            </div>
+            <p class="slot-desc" data-i18n="slot1.desc">Prime above-the-fold placement at the top of the homepage, ideal for product launches and brand campaigns.</p>
+            <div class="slot-visual slot-visual-hero">
+              <img src="./assets/sample-ad-hero.jpg" alt="Top Leaderboard Ad Placement" />
+              <span class="slot-tag">728 × 90 · Sample Ad</span>
+            </div>
+          </article>
+
+          <!-- Middle Row: Editorial Mock + Slot 2 Sidebar -->
+          <div class="showcase-middle">
+            <div class="editorial-mock" aria-hidden="true">
+              <div>
+                <p class="eyebrow" style="margin-bottom:6px;">Content Area</p>
+                <h3 data-i18n="editorial.title">Main Editorial &amp; Reading Area</h3>
+                <p data-i18n="editorial.desc">Placements integrate naturally alongside high-focus content, delivering consistent visibility and clicks without disrupting readers.</p>
+              </div>
+              <div class="mock-lines">
+                <div class="mock-line"></div>
+                <div class="mock-line"></div>
+                <div class="mock-line short"></div>
+              </div>
+            </div>
+
+            <article class="slot-card" data-slot-id="sidebar-rect">
+              <div class="slot-meta-bar">
+                <div class="slot-title-group">
+                  <span class="slot-badge" data-i18n="slot2.badge">Slot 02</span>
+                  <span class="slot-name" data-i18n="slot2.name">Sidebar Square</span>
+                  <span class="slot-badge">300 × 250 px</span>
+                </div>
+                <div class="slot-price-group">
+                  <span class="slot-price" data-i18n="slot2.price">US$ 10 / day</span>
+                  <button type="button" class="btn btn-secondary btn-sm" data-select-slot="sidebar-rect" data-i18n="showcase.selectBtn">Select Slot</button>
+                </div>
+              </div>
+              <p class="slot-desc" data-i18n="slot2.desc">Positioned right beside core reading content for high CTR, ideal for SaaS tools and events.</p>
+              <div class="slot-visual slot-visual-sidebar">
+                <img src="./assets/sample-ad-sidebar.jpg" alt="Sidebar Square Ad Placement" />
+                <span class="slot-tag">300 × 250 · Sample Ad</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Slot 3: Footer Banner -->
+          <article class="slot-card" data-slot-id="footer-banner">
+            <div class="slot-meta-bar">
+              <div class="slot-title-group">
+                <span class="slot-badge" data-i18n="slot3.badge">Slot 03</span>
+                <span class="slot-name" data-i18n="slot3.name">Footer Banner</span>
+                <span class="slot-badge">728 × 90 px</span>
+              </div>
+              <div class="slot-price-group">
+                <span class="slot-price" data-i18n="slot3.price">US$ 6 / day</span>
+                <button type="button" class="btn btn-secondary btn-sm" data-select-slot="footer-banner" data-i18n="showcase.selectBtn">Select Slot</button>
+              </div>
+            </div>
+            <p class="slot-desc" data-i18n="slot3.desc">Cost-effective site-wide footer placement suited for long-term brand presence and retargeting.</p>
+            <div class="slot-visual slot-visual-footer">
+              <img src="./assets/sample-ad-footer.jpg" alt="Footer Banner Ad Placement" />
+              <span class="slot-tag">728 × 90 · Sample Ad</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking Form -->
+    <section id="booking" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="booking.title">Post an Ad</h2>
+            <p data-i18n="booking.subtitle">Select a slot, configure your campaign duration, upload your creative, and see live pricing in USD.</p>
+          </div>
+        </div>
+
+        <div class="booking-grid">
+          <form id="adBookingForm" class="card-panel">
+            <h3 class="form-section-title" data-i18n="form.step1">1. Campaign Details &amp; Schedule</h3>
+
+            <div class="form-group">
+              <span class="form-label" data-i18n="form.selectSlot">Select Ad Slot</span>
+              <div class="slot-radio-grid">
+                <label class="slot-radio-option">
+                  <input type="radio" name="slotId" value="hero-leaderboard" checked />
+                  <span class="slot-radio-label">
+                    <span class="slot-radio-name" data-i18n="slot1.name">Top Leaderboard</span>
+                    <span class="slot-radio-dim">728 × 90 px</span>
+                    <span class="slot-radio-price" data-i18n="slot1.price">US$ 15 / day</span>
+                  </span>
+                </label>
+                <label class="slot-radio-option">
+                  <input type="radio" name="slotId" value="sidebar-rect" />
+                  <span class="slot-radio-label">
+                    <span class="slot-radio-name" data-i18n="slot2.name">Sidebar Square</span>
+                    <span class="slot-radio-dim">300 × 250 px</span>
+                    <span class="slot-radio-price" data-i18n="slot2.price">US$ 10 / day</span>
+                  </span>
+                </label>
+                <label class="slot-radio-option">
+                  <input type="radio" name="slotId" value="footer-banner" />
+                  <span class="slot-radio-label">
+                    <span class="slot-radio-name" data-i18n="slot3.name">Footer Banner</span>
+                    <span class="slot-radio-dim">728 × 90 px</span>
+                    <span class="slot-radio-price" data-i18n="slot3.price">US$ 6 / day</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="startDate" class="form-label" data-i18n="form.startDate">Start Date</label>
+                <input id="startDate" type="date" class="input-control" required />
+                <span class="form-hint"><span data-i18n="form.endDateLabel">End Date:</span> <strong id="endDateDisplay" class="mono">-</strong></span>
+              </div>
+              <div class="form-group">
+                <label for="durationDays" class="form-label" data-i18n="form.duration">Duration (Days)</label>
+                <input id="durationDays" type="number" class="input-control" min="1" max="365" value="7" required />
+                <div class="duration-pills" aria-label="Quick duration presets">
+                  <button type="button" class="pill-btn active" data-days="7" data-i18n="pill.7">7 Days</button>
+                  <button type="button" class="pill-btn" data-days="14" data-i18n="pill.14">14 Days</button>
+                  <button type="button" class="pill-btn" data-days="30" data-i18n="pill.30">30 Days</button>
+                  <button type="button" class="pill-btn" data-days="60" data-i18n="pill.60">60 Days</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <span class="form-label" data-i18n="form.uploadLabel">Upload Ad Creative</span>
+              <div id="uploadDropzone" class="dropzone" tabindex="0" role="button" aria-label="Click or drag image to upload">
+                <input id="adImageFile" type="file" accept="image/png,image/jpeg,image/webp" />
+                <div class="dropzone-title" data-i18n="form.dropTitle">Click to choose an image, or drag &amp; drop here</div>
+                <div id="uploadedFileName" class="dropzone-sub" data-i18n="form.dropSub">Supports JPG, PNG, WebP (Max 5MB)</div>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="targetUrl" class="form-label" data-i18n="form.targetUrl">Target URL</label>
+                <input id="targetUrl" type="url" class="input-control" placeholder="https://example.com/campaign" required />
+              </div>
+              <div class="form-group">
+                <label for="contactEmail" class="form-label" data-i18n="form.contactEmail">Contact Email</label>
+                <input id="contactEmail" type="email" class="input-control" placeholder="marketing@company.com" required />
+              </div>
+            </div>
+
+            <p class="form-hint" style="margin:0 0 12px;color:var(--ink-secondary);" data-i18n="form.terms">
+              By submitting and paying, you agree to our ad review terms; non-compliant content will be rejected.
+            </p>
+            <button id="submitOrderBtn" type="submit" class="btn btn-primary" style="width:100%;" data-i18n="form.submit">Proceed to Stripe Checkout</button>
+            <div id="formFeedback" class="form-feedback" role="status" aria-live="polite"></div>
+          </form>
+
+          <!-- Live Preview & Calculation -->
+          <aside class="card-panel summary-panel">
+            <h3 class="form-section-title" data-i18n="summary.title">2. Live Slot Preview &amp; Estimate</h3>
+
+            <div class="preview-box">
+              <div class="preview-box-label">
+                <span data-i18n="summary.previewLabel">Creative Preview</span>
+                <span id="previewDimLabel">728 × 90 px</span>
+              </div>
+              <div id="previewStage" class="preview-stage">
+                <img id="previewImage" src="./assets/sample-ad-hero.jpg" alt="Live ad preview" />
+              </div>
+            </div>
+
+            <div class="summary-rows">
+              <div class="summary-row">
+                <span data-i18n="summary.slot">Selected Slot</span>
+                <span id="summarySlotName">Top Leaderboard</span>
+              </div>
+              <div class="summary-row">
+                <span data-i18n="summary.dimensions">Dimensions</span>
+                <span id="summarySlotDim">728 × 90 px</span>
+              </div>
+              <div class="summary-row">
+                <span data-i18n="summary.dailyRate">Daily Rate</span>
+                <span id="summaryDailyPrice">US$ 15 / day</span>
+              </div>
+              <div class="summary-row">
+                <span data-i18n="summary.schedule">Schedule</span>
+                <span id="summaryDateRange">-</span>
+              </div>
+              <div class="summary-row">
+                <span data-i18n="summary.duration">Duration</span>
+                <span id="summaryDuration">7 Days</span>
+              </div>
+            </div>
+
+            <div class="total-row">
+              <span class="total-label" data-i18n="summary.total">Estimated Total</span>
+              <span id="totalAmount" class="total-amount">US$ 105</span>
+            </div>
+            <p class="form-hint" style="margin:0;" data-i18n-html="summary.note">
+              Orders are created and redirected to Stripe Checkout. Once paid, ads go live after review in the <a href="./admin.html" style="color:var(--accent-text);text-decoration:underline;">Admin Dashboard</a>.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Orders Table -->
+    <section id="orders" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="orders.title">Recent Ad Orders</h2>
+            <p data-i18n-html="orders.subtitle">Live from SQLite <code>ad_orders</code>: showing payment, review, and publishing status.</p>
+          </div>
+          <a href="./admin.html" class="btn btn-secondary btn-sm" data-i18n="orders.adminBtn">Open Admin Dashboard</a>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="orders.colId">Order ID</th>
+                <th data-i18n="orders.colSlot">Ad Slot</th>
+                <th data-i18n="orders.colCreative">Creative &amp; Target URL</th>
+                <th data-i18n="orders.colDates">Start &amp; End Dates</th>
+                <th data-i18n="orders.colTotal">Total</th>
+                <th data-i18n="orders.colPayment">Payment</th>
+                <th data-i18n="orders.colReview">Review</th>
+                <th data-i18n="orders.colPublish">Status</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Database Schema -->
+    <section id="schema" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="schema.title">Database Schema</h2>
+            <p data-i18n-html="schema.subtitle">Full SQL definition stored in <code>database/schema.sql</code> (SQLite / PostgreSQL compatible).</p>
+          </div>
+        </div>
+
+        <div class="schema-grid">
+          <div class="schema-card">
+            <h3 data-i18n="schema.slotsTitle">ad_slots (Ad Placements)</h3>
+            <ul class="schema-list">
+              <li><span class="schema-col">id</span><span class="schema-type">VARCHAR(32) · PK</span></li>
+              <li><span class="schema-col">name</span><span class="schema-type" data-i18n="schema.slotName">VARCHAR(100) · Slot Name</span></li>
+              <li><span class="schema-col">dimensions</span><span class="schema-type" data-i18n="schema.slotDim">VARCHAR(32) · Size Spec</span></li>
+              <li><span class="schema-col">width_px / height_px</span><span class="schema-type" data-i18n="schema.slotPx">INTEGER · Pixel Dimensions</span></li>
+              <li><span class="schema-col">daily_price</span><span class="schema-type" data-i18n="schema.slotPrice">INTEGER · Daily Rate (USD)</span></li>
+              <li><span class="schema-col">is_active</span><span class="schema-type" data-i18n="schema.slotActive">BOOLEAN · Available</span></li>
+            </ul>
+          </div>
+
+          <div class="schema-card">
+            <h3 data-i18n="schema.ordersTitle">ad_orders (Ad Orders)</h3>
+            <ul class="schema-list">
+              <li><span class="schema-col">id</span><span class="schema-type">VARCHAR(36) · PK (UUID)</span></li>
+              <li><span class="schema-col">slot_id</span><span class="schema-type">VARCHAR(32) · FK → ad_slots</span></li>
+              <li><span class="schema-col">image_url</span><span class="schema-type" data-i18n="schema.orderImg">TEXT · Uploaded Creative URL</span></li>
+              <li><span class="schema-col">target_url</span><span class="schema-type" data-i18n="schema.orderUrl">TEXT · Destination URL</span></li>
+              <li><span class="schema-col">contact_email</span><span class="schema-type" data-i18n="schema.orderEmail">VARCHAR(255) · Contact Email</span></li>
+              <li><span class="schema-col">start_date / end_date</span><span class="schema-type" data-i18n="schema.orderDates">DATE · Campaign Dates</span></li>
+              <li><span class="schema-col">total_amount</span><span class="schema-type" data-i18n="schema.orderTotal">INTEGER · Calculated Total</span></li>
+              <li><span class="schema-col">payment_status</span><span class="schema-type">unpaid | paid | refunded</span></li>
+              <li><span class="schema-col">review_status</span><span class="schema-type">pending | approved | rejected</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n-html="footer.copyright">© 2026 AdPort Global · Contact: <a href="mailto:support@adportglobal.com" style="text-decoration:underline;">support@adportglobal.com</a></span>
+      <span class="mono">USD Billing · Stripe Checkout · SQLite</span>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
